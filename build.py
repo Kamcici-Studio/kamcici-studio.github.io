@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the studio site from src/ (python3 build.py). Each app: src/<app>/{index,support,privacy}.html
 hold only the page body; APPS gives the head (name, tagline, icon, accent). Home lists APPS + STORE_APPS."""
-import os
+import os, hashlib
 APPS = {
   "townblocks": dict(name="Town Blocks", tagline="A cozy block puzzle that builds a clay harbour town.",
                      icon="/img/townblocks.png", accent="#c26b45", status="Coming soon"),
@@ -13,13 +13,14 @@ STORE_APPS = [  # live apps whose pages live on their own sites
        url="https://apps.apple.com/app/handlez-fantasy-basketball/id6788372955"),
 ]
 EMAIL = "kamcicistudio@gmail.com"
+VER = hashlib.md5(open("style.css","rb").read()).hexdigest()[:8]  # cache-bust when the CSS changes
 TABS = [("index", "Overview", ""), ("support", "Support", "support/"), ("privacy", "Privacy", "privacy/")]
 
 def page(title, body, accent="#1d1b18", desc=""):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><meta name="color-scheme" content="light dark">
-<link rel="icon" href="/img/favicon.svg"><link rel="stylesheet" href="/style.css"></head>
+<link rel="icon" href="/img/favicon.svg"><link rel="stylesheet" href="/style.css?v={VER}"></head>
 <body style="--accent:{accent}"><div class="wrap">
 <header class="bar"><a class="mark" href="/"><i></i>Kamcici Studio</a><nav><a href="mailto:{EMAIL}">Contact</a></nav></header>
 <main>
