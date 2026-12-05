@@ -40,10 +40,10 @@ for slug, a in APPS.items():
 for a in STORE_APPS:
     rows.append(f'<li><a href="{a["url"]}"><img src="{a["icon"]}" alt=""><div><b>{a["name"]}</b><span>{a["tagline"]}</span></div><em>App Store ↗</em></a></li>')
 home = f"""<section class="hero"><h1>Small apps,<br>made with care.</h1>
-<p>Kamcici Studio is an independent, one-person studio making games and apps for iPhone.</p></section>
+<p>Kamcici Studio is an independent, one-person studio making games and apps.</p></section>
 <p class="label">Apps</p>
 <ul class="apps">{"".join(rows)}</ul>"""
-write("index.html", page("Kamcici Studio", home, desc="Kamcici Studio makes small games and apps for iPhone."))
+write("index.html", page("Kamcici Studio", home, desc="Kamcici Studio makes small games and apps."))
 
 for slug, a in APPS.items():
     for key, label, sub in TABS:
