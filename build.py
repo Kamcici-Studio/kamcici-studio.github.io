@@ -3,7 +3,7 @@
 hold only the page body; APPS gives the head (name, tagline, icon, accent). Home lists APPS + STORE_APPS."""
 import os, hashlib
 APPS = {
-  "townblocks": dict(name="Town Blocks", tagline="A cozy block puzzle that builds a clay harbour town.",
+  "townblocks": dict(name="Town Blocks", tagline="A cozy block puzzle that builds a little harbour town.",
                      icon="/img/townblocks.png", accent="#c26b45", status="Coming soon"),
 }
 STORE_APPS = [  # live apps whose pages live on their own sites
