@@ -7,7 +7,9 @@ A body may use {{store}} (the App Store button, or "Coming soon" while the app i
 (written by the game repo's tools/ota-publish.sh) and app-ads.txt (AdMob reads it at the root).
 
 Images come from the game repo and are committed as WebP: store screenshots (en-US/1320, the caption
-card cropped off, 540 px wide), the climb islands (game/ui/climb, 280 px) and the harbour landmark."""
+card cropped off, 540 px wide), the climb islands (game/ui/climb, 280 px), the harbour landmark
+(game/sprites/harbour/landmark.png) and the app icon (game/icon.png, the App Store icon: 160 px WebP,
+256 px PNG at img/townblocks.png)."""
 import os, hashlib
 
 # At launch, flip this to True: every "Coming soon to the App Store" becomes the store link,
