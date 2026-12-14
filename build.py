@@ -19,7 +19,7 @@ EMAIL = "kamcicistudio@gmail.com"
 APPS = {
   "townblocks": dict(
     name="Town Blocks", tagline="A cozy block puzzle that builds a town.",
-    icon="/img/icon-townblocks.webp", accent="#c26b45",
+    icon="/img/icon-townblocks.webp", accent="#c26b45", accent_dark="#e48c63",
     store="https://apps.apple.com/app/id6843376541", app_id="6843376541", live=TOWNBLOCKS_LIVE,
     shots=[("board", "Clear lines, build a town"), ("no-lives", "No lives, no timers"),
            ("stars", "Win stars, build it up"), ("floors", "Every floor counts"),
@@ -63,19 +63,22 @@ def fill(body, a):
     return body.replace("{{store}}", store(a)).replace("{{shots}}", shots(a)).replace("{{worlds}}", worlds(a))
 
 
-def page(title, body, path, desc, accent="#c26b45", extra_head=""):
+def page(title, body, path, desc, app=None, extra_head=""):
+    # Studio pages use the Plum accent from style.css; an app page brings its own (Town Blocks: terracotta).
+    look = f' style="--app-accent:{app["accent"]};--app-accent-dark:{app["accent_dark"]}"' if app else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f8f3ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f1f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171218" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="{SITE}{path}"><link rel="icon" href="/img/favicon.svg">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}"><meta property="og:url" content="{SITE}{path}">
 <meta property="og:image" content="{SITE}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 {extra_head}<link rel="stylesheet" href="/style.css?v={VER}"></head>
-<body style="--accent:{accent}">
-<header class="bar wrap"><a class="mark" href="/"><i></i>Kamcici Studio</a>
+<body{look}>
+<header class="bar wrap"><a class="name" href="/">Kamcici Studio</a>
 <nav><a href="/#games">Games</a><a href="/#apps">Apps</a><a href="/#contact">Contact</a></nav></header>
 <main>
 {body}
@@ -145,5 +148,5 @@ for slug, a in APPS.items():
         body = (f'<div class="wrap narrow">{head}<nav class="tabs">{tabs}</nav>'
                 f'<article class="prose">{fill(open(src).read(), a)}</article></div>')
         title = a["name"] if key == "index" else f'{a["name"]} — {label}'
-        write(f"{slug}/{sub}index.html", page(title, body, f"/{slug}/{sub}", a["tagline"], a["accent"], banner))
+        write(f"{slug}/{sub}index.html", page(title, body, f"/{slug}/{sub}", a["tagline"], a, banner))
 print("built")

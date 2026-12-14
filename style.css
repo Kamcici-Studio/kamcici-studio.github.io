@@ -1,19 +1,21 @@
 /* Kamcici Studio: one stylesheet for the studio site and every app's pages.
-   Warm paper and the game's own colours (Town Blocks' peach sky in light, its board teal in dark).
+   Studio palette: Plum (cool paper, plum ink, plum accent), light and dark. An app page swaps in its own
+   accent (Town Blocks: terracotta); the Town Blocks panel keeps the game's colours (peach sky, board teal).
    System serif for headings (New York on Apple devices), system sans for text. No web fonts, no scripts. */
 :root{
-  --paper:#f8f3ec; --card:#fffdf9; --ink:#1f1b17; --muted:#766c62; --line:#e9e0d4;
+  --paper:#f3f1f2; --card:#fbfafb; --ink:#241b26; --muted:#6d6370; --line:#e2dce1;
   --panel:#f7dcc2; --panel-ink:#2a2018; --panel-muted:#76594a; --panel-line:#ecc6a4;
-  --accent:#c26b45; --radius:28px;
+  --plum:#7a4874; --radius:28px;
   --serif:ui-serif,"New York","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --shadow:0 1px 2px rgb(70 45 20/.08),0 14px 34px -12px rgb(70 45 20/.22);
+  --shadow:0 1px 2px rgb(45 25 45/.08),0 14px 34px -12px rgb(45 25 45/.22);
 }
+body{--accent:var(--app-accent,var(--plum))}
 @media (prefers-color-scheme:dark){
-  :root{--paper:#15130f; --card:#1d1a16; --ink:#efe8de; --muted:#a49a8e; --line:#2d2924;
+  :root{--paper:#171218; --card:#1f1920; --ink:#ece5ec; --muted:#a59aa7; --line:#2e2530; --plum:#c890c1;
     --panel:#0f3f41; --panel-ink:#f4ebdd; --panel-muted:#a9c7c2; --panel-line:#1f5a5b;
     --shadow:0 1px 2px rgb(0 0 0/.3),0 16px 36px -14px rgb(0 0 0/.6)}
-  body{--accent:#e48c63!important}
+  body{--accent:var(--app-accent-dark,var(--plum))}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -29,9 +31,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.012em;line-he
 
 /* top bar */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:26px;padding-bottom:26px}
-.mark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:600 15px/1 var(--sans);letter-spacing:.01em}
-.mark i{width:22px;height:22px;border-radius:7px;background:var(--ink);display:grid;place-items:center}
-.mark i::after{content:"";width:8px;height:8px;border-radius:3px;background:var(--paper)}
+.name{text-decoration:none;font:500 20px/1 var(--serif);letter-spacing:-.01em}
 .bar nav{display:flex;gap:22px}
 .bar nav a,footer a{color:var(--muted);text-decoration:none;font-size:15px}
 .bar nav a:hover,footer a:hover{color:var(--ink)}
