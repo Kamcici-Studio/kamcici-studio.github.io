@@ -137,8 +137,12 @@ footer a{font-size:14px}
 }
 @media (max-width:560px){
   .wrap{padding:0 20px}
+  .bar{flex-wrap:wrap;row-gap:8px}
+  .bar:lang(tr){padding-top:18px}
   .bar nav{gap:16px}
-  .bar nav a[href="/#apps"]{display:none}
+  .bar nav a[href$="#apps"]{display:none}
+  .tabs{gap:min(26px,6vw)}
+  .prose a{overflow-wrap:anywhere}
   .intro{padding-top:36px;padding-bottom:40px}
   .intro p{font-size:17.5px}
   .feature{border-radius:24px;padding:30px 22px 0;margin:0 -6px}
