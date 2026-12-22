@@ -23,29 +23,29 @@
 <ul>
 <li>There is no account, and we never ask for your name or phone number.</li>
 <li>There are no ads. The app contains no advertising, analytics or crash-reporting tools and does not ask for Apple's tracking permission.</li>
-<li>Our database holds something about you only if you set up an alert or a bus alarm, or send us feedback.</li>
+<li>Our database holds something about you only if you try to set up an alert or a bus alarm, or send us feedback.</li>
 </ul>
 
 <h2>What stays on your device</h2>
-<p><strong>In the app:</strong> your favourites, your last eight searches, your language and theme, the alerts and bus alarms you turned on, and two random IDs used to deliver them (one from our server, one for Expo, see below).</p>
+<p><strong>In the app:</strong> your favourites, your last eight searches, your language and theme, the alerts and bus alarms you turned on, an ID for each alarm, and two random IDs used to deliver them (one from our server, one for Expo, see below). Expo's part of the app can also save the push token it last registered, and when.</p>
 <p><strong>On the website:</strong> your favourite lines, the last six lines you opened and your theme, kept in your browser. The site may also set one cookie, <code>NEXT_LOCALE</code>, which remembers your language until you close the browser.</p>
 
 <h2>What is sent to us</h2>
 <ul>
-<li><strong>What you look at.</strong> The app and the website ask our server for each line, stop, station and search result they show, your favourites included. The request can carry the direction and the date, and the app adds its version number. Search words are sent while you type, so half-typed words arrive too. We do not save these requests in our database. Only requests about alerts and alarms carry your phone's random ID.</li>
+<li><strong>What you look at.</strong> The app and the website ask our server for lines, stops, stations and search results, your favourites included. Some results are worked out on your device. The request can carry the direction and the date, and the app adds its version number. Search words are sent while you type, so half-typed words arrive too. We do not save these requests in our database. Only requests about alerts and alarms carry your phone's random ID.</li>
 <li><strong>Your location in the app.</strong> It is used only if you allow it, and only while the app is open. Once allowed, the app reads it when you open the Today or Map screen. To find what is near you, it sends our server your position rounded to about 100 metres, never the exact one. We do not save it in our database.</li>
-<li><strong>Your location on the website.</strong> It is used only when you tap "Use my location". Your position is not sent to us; the site only asks our server for the departures of the stations closest to you.</li>
+<li><strong>Your location on the website.</strong> It is used only when you tap "Use my location". Your position is not sent to us: the site finds the closest stations and stops on your device, then asks our server for the departures of those stations.</li>
 <li><strong>Feedback.</strong> We get the topic, your text and, if you fill them in, the line code and your email address.</li>
 </ul>
 
 <h2>What our server keeps, and for how long</h2>
 <ul>
-<li><strong>Your phone's registration.</strong> It is made when you set up your first alert or alarm and allow notifications: a random ID, the address notifications go to (push token), the device type, the app's language, and the dates of the first and last contact. It is made first, so it stays even if setting up the alert then fails. Using the app renews it, even with all alerts off. It is deleted after 90 days without contact, or sooner if Expo tells us that the app is gone.</li>
-<li><strong>Your alerts.</strong> The lines and stations you chose, until you turn them off. If you are offline at that moment, they stay on the server until you next change an alert with a connection.</li>
-<li><strong>Bus alarms.</strong> The stop, line, direction, how many minutes before, the times, and whether the alarm went off or was cancelled. An alarm works for 60 minutes at most. A daily clean-up deletes it once another day has passed, also if you cancelled it.</li>
+<li><strong>Your phone's registration.</strong> It is made when you first try to set up an alert or alarm and allow notifications: a random ID, the address notifications go to (push token), the device type, the app's language, and the dates of the first and last contact. It stays even if setting up the alert or alarm then fails. Using the app renews it, even with all alerts off. It is deleted after 90 days without contact, or sooner if Expo tells us that the app is gone.</li>
+<li><strong>Your alerts.</strong> The lines and stations you chose. Turning one off deletes it only once the change reaches our server, and the app does not tell you if it did not. In that case it stays until a later change to your alerts gets through, or until your registration is deleted.</li>
+<li><strong>Bus alarms.</strong> Each alarm has its own ID and is linked to your phone's registration. We also keep the stop, line, direction, how many minutes before, the times, and whether the alarm went off or was cancelled. An alarm works for 60 minutes at most. If you turn it off but that does not reach our server, it can still go off within that time; the app does not tell you. A daily clean-up deletes it once another day has passed, also if you cancelled it.</li>
 <li><strong>Sent alerts.</strong> Which line or station we tried to alert you about, and when. The daily clean-up deletes this after seven days.</li>
 <li><strong>Feedback.</strong> What you sent, the date and whether we have dealt with it. It is not deleted automatically.</li>
-<li><strong>Logs.</strong> Our server writes down errors and may write down requests. An entry can contain the line or stop, search words, the rounded location, your phone's random ID, your IP address, or the number and topic of your feedback. If saving something fails, what you sent can end up there too.</li>
+<li><strong>Logs.</strong> Our server writes down errors and may write down requests. An entry can contain the line or stop, search words, the rounded location, the random ID of your phone or of an alarm, your IP address, or the number and topic of your feedback. If saving something fails, what you sent can end up there too.</li>
 <li><strong>Temporary copies.</strong> The answer to a search or a "Near you" request may be kept for up to about an hour, so that it loads faster next time.</li>
 <li><strong>Backups.</strong> Deleted data can remain in backups of our database for a while.</li>
 </ul>
@@ -54,7 +54,7 @@
 <ul>
 <li><strong>Vercel</strong> hosts the website, and the app's requests pass through it to our server. It also counts the website's page views. For each one it may store the page address, the page you came from, the time, your approximate location, and your device type, system and browser. It recognises a visit by a code made from the request and, <a href="https://vercel.com/docs/analytics/privacy-policy">by its own account</a>, discards the visit after 24 hours.</li>
 <li><strong>Hetzner</strong> hosts our server and database, outside Türkiye.</li>
-<li><strong>Expo</strong> and <strong>Apple</strong> deliver the notifications. When you set up your first alert or alarm, Expo receives your phone's push token and an ID for this installation of the app. The app sends these again from time to time, even with all alerts off. The text of each notification, and the screen it opens, pass through both.</li>
+<li><strong>Expo</strong> and <strong>Apple</strong> deliver the notifications. When you first try to set up an alert or alarm and allow notifications, Expo receives your phone's push token and an ID for this installation of the app. The app sends these again from time to time, even with all alerts off. The text of each notification, and the screen it opens, pass through both.</li>
 <li><strong>Apple Maps</strong> opens when you tap an İstanbulkart top-up point and receives the location of that point.</li>
 <li><strong>OpenFreeMap</strong> supplies the map images and lettering, and sees which area you are looking at.</li>
 <li><strong>Transport data</strong> comes from İBB, Metro İstanbul, İETT and files we keep on GitHub. Our server may ask them for the line or station you are looking at. It does not pass on your IP address, your location or your phone's ID.</li>
@@ -65,7 +65,7 @@
 <h2>How to have your data deleted</h2>
 <ul>
 <li><strong>Favourites and recent items:</strong> Settings → Your data, in the app and on the website.</li>
-<li><strong>Alerts and alarms:</strong> turn them off in the app while you have a connection. The registration goes after 90 days without contact, also if you delete the app. If you want it gone sooner, write to us.</li>
+<li><strong>Alerts and alarms:</strong> turn them off in the app. This works only if the change reaches our server (see above). The registration goes after 90 days without contact, also if you delete the app. If you want it gone sooner, write to us.</li>
 <li><strong>Feedback:</strong> write to us and we will delete yours.</li>
 </ul>
 <p>Under Turkey's Personal Data Protection Law (KVKK, no. 6698) and laws such as the GDPR you can also ask to see or correct your data. Write to <a href="mailto:kamcicistudio@gmail.com">kamcicistudio@gmail.com</a>. A registration holds no name or email, so we may ask which alerts you had turned on in order to find yours.</p>
